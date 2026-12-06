@@ -1,0 +1,70 @@
+REFINAR CARAS para Krita AI Diffusion (plugin "AI Image Generation" de Acly)
+===========================================================================
+
+Complemento no oficial. Añade al plugin:
+  - Casilla "Refinar caras" + desplegable 10 % a 100 %: tras cada generación busca las
+    caras y refina cada una (como el modo Refine, con esa fuerza / Strength).
+  - Desplegable "Caras: mismo modelo" / <estilo>: elige un estilo que se usa SOLO para
+    refinar las caras (p. ej. un estilo SD1.5, mucho más rápido aunque generes con SDXL).
+    Con un estilo propio se quitan del prompt los <lora:...> de la generación.
+  - Caras pequeñas: se juntan en un mosaico y se refinan todas en una sola pasada (mucho
+    más rápido con grupos de gente). Las caras grandes se siguen refinando una a una.
+  - Desplegable x1 / x2 / x4 / x6 / x9: máximo de caras por pasada del mosaico. Cada pasada
+    se llena hasta ese máximo y las sobrantes van en otra con casillas más grandes
+    (6 caras en x4 -> 4 + 2). El mosaico mide lo mínimo del modelo (512x512 en SD1.5).
+  - Con varias imágenes por tanda, primero se buscan las caras de todas y luego se refinan
+    juntas: un mosaico puede llevar caras de imágenes distintas (menos pasadas y el modelo
+    de refinado se carga una sola vez).
+  - Caras de menos de 80 px: se refinan en una zona fija de 100 x 100 px con la cara en el
+    centro (junto a un borde, la zona se desplaza hacia dentro).
+  - Detección: las imágenes pequeñas se agrandan antes de buscar caras, confianza 30 %
+    y se aceptan caras desde 12 px.
+  - Botón con icono de cara en las miniaturas del historial (a la izquierda de "Aplicar"):
+    refina las caras de esa imagen y crea una copia nueva "[Caras] ...".
+
+Hecho y probado sobre la versión 1.52.1 del plugin. En otras versiones suele funcionar
+si el código no ha cambiado mucho; si no encaja, el instalador lo avisa y NO toca nada.
+
+Requisitos
+----------
+  - Krita con el plugin AI Diffusion instalado y funcionando.
+  - Para el detector de caras de ADetailer: el archivo face_yolov8n.pt en
+    ComfyUI\models\ultralytics (LivePortrait lo descarga solo; si no está, el instalador
+    lo avisa y el plugin usará DWPose para buscar caras).
+  - No instala ni descarga nada más.
+
+Cómo instalar
+-------------
+  1. Cierra Krita del todo.
+  2. Descomprime este zip en cualquier carpeta.
+  3. (Opcional) Doble clic en COMPROBAR.bat: dice si encaja con tu versión, sin cambiar nada.
+  4. Doble clic en INSTALAR.bat.
+     - Antes de cambiar nada hace una copia del plugin en
+       %APPDATA%\krita\copias_plugin\ai_diffusion_antes_refinar_caras_FECHA
+     - Copia el nodo "krita_face_boxes" a la carpeta custom_nodes de ComfyUI.
+  5. Abre Krita. Si usas ComfyUI por separado (no el del plugin), reinícialo también.
+
+Cómo desinstalar
+----------------
+  Cierra Krita y haz doble clic en DESINSTALAR.bat. Quita los cambios del plugin (deja el
+  resto como está) y borra el nodo de ComfyUI.
+
+Después de actualizar el plugin
+-------------------------------
+  Las actualizaciones del plugin borran estos cambios. Vuelve a ejecutar INSTALAR.bat.
+  Si dice que algún trozo "no encaja", la versión nueva es demasiado distinta y hay que
+  adaptar los cambios a mano.
+
+Casos especiales
+----------------
+  Si el plugin o ComfyUI están en otra carpeta, ejecuta desde una consola:
+    INSTALAR.bat --plugin "RUTA\ai_diffusion" --comfyui "RUTA\ComfyUI"
+
+Contenido
+---------
+  INSTALAR.bat / DESINSTALAR.bat / COMPROBAR.bat   lanzadores (doble clic)
+  herramientas\instalar.py, herramientas\lanzar.ps1  el instalador
+  cambios.json                                       los cambios del plugin
+  nodo_comfyui\krita_face_boxes                      nodo de detección de caras para ComfyUI
+
+El plugin original es de Acly (licencia GPL-3.0); estos cambios se comparten igual.
