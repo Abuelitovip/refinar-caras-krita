@@ -6,6 +6,9 @@
 ![Plataforma](https://img.shields.io/badge/plataforma-Windows-0078D6?logo=windows&logoColor=white)
 ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-blue)
 
+[![Ver la demo](https://img.youtube.com/vi/aM08kPCtun4/maxresdefault.jpg)](https://www.youtube.com/watch?v=aM08kPCtun4)
+<br><sub>▶️ Haz clic para ver el vídeo de la demo en YouTube</sub>
+
 Un **extra no oficial para [Krita AI Diffusion](https://github.com/Acly/krita-ai-diffusion)** (el plugin "AI Image Generation" de Acly). Modifica ese plugin para detectar y refinar caras automáticamente tras cada generación — no funciona por sí solo, necesita tener Krita AI Diffusion ya instalado y funcionando.
 
 ## ✨ Funciones
